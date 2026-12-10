@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/igor-kortchemski/permutation-records-lean/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/permutation-records-lean/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-The badge will show the build of `main` once the repository is public; the CI and the official Palomar
-preflight have not yet been run (see the
-[report](FORMALIZATION_REPORT.md#verification-and-assumptions)).
+The CI badge above shows the build of the current `main` (strict build, the Challenge, and the axioms
+of the 19 numbered declarations). The official Palomar preflight has not yet been run; the local
+verification is in the [report](FORMALIZATION_REPORT.md#verification-and-assumptions).
 
 Lean 4 formalization of *Asymptotic behavior of permutation records* by Igor Kortchemski
 ([arXiv:0804.0446v3](https://arxiv.org/abs/0804.0446v3)), published in *Journal of Combinatorial

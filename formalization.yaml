@@ -127,9 +127,12 @@ review:
     by the kernel against the frozen statement. On the development sources, the
     strict build, the axiom check of the 19 declarations and a local run of the
     Comparator tools (statement comparison, axiom check, leanchecker and NanoDa
-    replay) passed. The fresh-clone verification of this repository, the CI
-    workflow (strict build, Challenge, axioms of the 19 numbered declarations)
-    and the official Palomar preflight have not yet been run. No human
+    replay) passed. On the first commit of this repository, checked in a fresh
+    clone, the strict build, the axiom check and the local Comparator run
+    passed again; later commits change documentation only. The CI workflow
+    (strict build, Challenge, axioms of the 19 numbered declarations) passes
+    on the public repository. The official Palomar preflight has not yet been
+    run. No human
     line-by-line review is claimed.
 alignment:
   namespace: PermutationRecords
