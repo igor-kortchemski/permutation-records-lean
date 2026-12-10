@@ -1,0 +1,228 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: "Asymptotic behavior of permutation records"
+  description: >-
+    Lean 4 formalization of every numbered result of arXiv:0804.0446v3,
+    "Asymptotic behavior of permutation records" by Igor Kortchemski, except
+    Theorem 5.1 (Temme's uniform asymptotic expansion), a cited result that is
+    not formalized. The paper studies the number c(n, k) of permutations of
+    length n with k records and the number of permutations whose record
+    positions sum to k. All 19 theorems are compared with a Mathlib-only
+    statement file: Renyi's independence of the record indicators (Proposition
+    2.3), the generating functions (Proposition 2.6), the scaling of
+    ln c(n, nx) / (n ln n) towards 1 - x with an error O(1 / ln n) (Theorem
+    3.1), the same scaling for the sum of record positions with limit
+    sqrt(1 - x) (Theorem 4.1), the bounds of Section 4 (Propositions 4.5, 4.6,
+    4.9, 4.11 and Lemmas 4.7, 4.8, 4.10, 4.12), and the asymptotics of Temme's
+    approximation (Proposition 5.2 and Lemma 5.3).
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.CO]
+  msc2020: [05A05, 05A16, 60C05, 11B73]
+sources:
+  - title: "Asymptotic behavior of permutation records"
+    authors: [Igor Kortchemski]
+    id: arXiv:0804.0446v3
+    type: paper
+    location: https://arxiv.org/abs/0804.0446v3
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Published as Journal of Combinatorial Theory, Series A 116 (2009)
+      1154-1166, doi:10.1016/j.jcta.2009.03.003. The formalization follows arXiv
+      v3. The journal version numbers the appendix results A.1, A.2, A.3 (Theorem
+      5.1, Proposition 5.2, Lemma 5.3 of v3) and otherwise has the same
+      numbering. The paper is not redistributed in this repository and is not
+      covered by the code license. Corrections to the paper are listed in
+      FORMALIZATION_REPORT.md.
+status:
+  scope: >-
+    Every numbered result of arXiv:0804.0446v3 is stated in Lean and proved,
+    except Theorem 5.1 (= A.1, Temme), a result cited from the literature, which
+    is not formalized; it appears only through the definition of Temme's
+    approximation used in Proposition 5.2. The repository proves 19 theorems in
+    Statements.lean: Examples 2.2 and 2.4, Propositions 2.3, 2.6, 4.5, 4.6, 4.9,
+    4.11 and 5.2, Theorems 3.1 and 4.1, Lemmas 3.2, 3.3, 4.2, 4.7, 4.8, 4.10,
+    4.12 and 5.3. Definitions 2.1, 2.5, 4.3 and 4.4 are Lean definitions in
+    Defs.lean (IsRecord, recordPositions, rec, srec, recGF, srecGF,
+    recordIndicator, bigC, c, SatisfiesC, m), not theorems, and have no entry
+    among the statements below. All 19 theorems are compared with Comparator
+    (comparator.json, Challenge.lean, which imports only Mathlib and restates
+    every definition these statements reach). Outside the scope are the
+    unnumbered remarks of the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: PermutationRecords.proposition_2_3
+      file: PermutationRecords/Statements.lean
+      comparator_config: comparator.json
+    - declaration: PermutationRecords.proposition_2_6
+      file: PermutationRecords/Statements.lean
+      comparator_config: comparator.json
+    - declaration: PermutationRecords.theorem_3_1
+      file: PermutationRecords/Statements.lean
+      comparator_config: comparator.json
+    - declaration: PermutationRecords.theorem_4_1
+      file: PermutationRecords/Statements.lean
+      comparator_config: comparator.json
+    - declaration: PermutationRecords.proposition_5_2
+      file: PermutationRecords/Statements.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      framework: AI coding agents with a coordinating agent
+      tool_setup: >-
+        Lean 4.35.0 and Mathlib v4.35.0. The statements were drafted, audited by
+        independent agents and read back blind, then frozen before proof work.
+        Every proof was kernel-checked against the frozen statements, and the
+        proofs of the main and corrected results were re-audited by agents of
+        another model family than their authors.
+      prompting_notes: >-
+        Formalize every numbered statement of the paper, preserving hypotheses,
+        quantifiers and boundary cases; when a printed statement or argument is
+        faulty, record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, the author of the paper. Agent audits are not
+    human peer review, and no human line-by-line review of the proofs is
+    claimed.
+fidelity:
+  divergences: >-
+    Lemma 4.7 is false as printed in one case (the remainder
+    k - 1 - (n + (n-1) + ... + (n - i0)) equals 1, for example n = 6, k = 8)
+    and is formalized in a corrected form that keeps that case as an exception.
+    In Lemma 5.3 the printed comparison with x + 1/n in the upper bound does not
+    follow; the statement is proved by another route. The printed proof of
+    Proposition 4.9 inverts the relation between the number of permutations and
+    the probability; the statement is correct. The proofs of Lemmas 4.8 and 4.10
+    follow different routes (an exchange argument and explicit tuples). Boundary
+    conventions made explicit: n >= 2 in Theorems 3.1 and 4.1, n >= 4 from
+    Proposition 4.6 on, n >= 1 where implicit. Theorems 3.1 and 4.1 are proved
+    with explicit constants (5 and 7), stated pointwise in x with one constant.
+    Some hypotheses are unused by the proofs and kept as printed (Lemma 4.7:
+    k < n(n-1)/2 and n >= 4; Propositions 2.3 and 2.6: n >= 1). Form choices:
+    permutations are Equiv.Perm (Fin n) with zero-based positions and values,
+    increasing tuples are finite sets, Temme's u1 is the supremum of the
+    positive solutions (uniqueness is proved), and the n = 2 overlap of the
+    branches of phi_n takes the first branch (both give 1). Theorem 5.1 is not
+    formalized.
+review:
+  status: agent-audited; statements approved by the author; proofs kernel-checked, not human-reviewed
+  notes: >-
+    The statements had independent agent audits against the source and blind
+    read-backs, then the author's approval. The proofs of the main and corrected results were re-audited by
+    agents of another model family than their authors; the others were checked
+    by the kernel against the frozen statement. On the development sources, the
+    strict build, the axiom check of the 19 declarations and a local run of the
+    Comparator tools (statement comparison, axiom check, leanchecker and NanoDa
+    replay) passed. The fresh-clone verification of this repository, the CI
+    workflow (strict build, Challenge, axioms of the 19 numbered declarations)
+    and the official Palomar preflight have not yet been run. No human
+    line-by-line review is claimed.
+alignment:
+  namespace: PermutationRecords
+  statements:
+    - source: 'Example 2.2'
+      lean: PermutationRecords.example_2_2
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'The permutation 4, 7, 5, 1, 6, 8, 2, 3 has records 4, 7, 8, rec = 3 and srec = 9; the permutation is shifted to values 0..7 and the statement is read back in one-based terms'
+    - source: 'Proposition 2.3'
+      lean: PermutationRecords.proposition_2_3
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'Renyi: independence stated as Mathlib iIndepFun under the uniform law, and P(X_k = 1) = 1/k for each position; n >= 1 (D5); the hypothesis n >= 1 is unused (D7); compared with Comparator'
+    - source: 'Example 2.4'
+      lean: PermutationRecords.example_2_4
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'The inversion code of 4, 7, 5, 1, 6, 8, 2, 3 is (0, 0, 1, 3, 1, 0, 5, 5), zero-based'
+    - source: 'Proposition 2.6'
+      lean: PermutationRecords.proposition_2_6
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'Generating functions of rec and srec as products, with coefficients c(n, k) and the count of srec = k; n >= 1 (D5), unused (D7); compared with Comparator'
+    - source: 'Theorem 3.1'
+      lean: PermutationRecords.theorem_3_1
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'One constant (here 5) for all n >= 2 and x in [0, 1] (D3, D9); compared with Comparator'
+    - source: 'Lemma 3.2'
+      lean: PermutationRecords.lemma_3_2
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'P(rec = k) as a sum over increasing tuples, encoded as finite sets containing 1; n >= 1 (D5)'
+    - source: 'Lemma 3.3'
+      lean: PermutationRecords.lemma_3_3
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'Bounds on P(rec = floor(nx)) for x in [1/n, 1]; n >= 1 (D5)'
+    - source: 'Theorem 4.1'
+      lean: PermutationRecords.theorem_4_1
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'Limit sqrt(1 - x), one constant (here 7) for all n >= 2 and x in [0, 1] (D3, D9); the n = 2 overlap of the branches of phi_n takes the first branch; compared with Comparator'
+    - source: 'Lemma 4.2'
+      lean: PermutationRecords.lemma_4_2
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'P(srec = k) as a sum over increasing tuples of sum k, encoded as finite sets; n >= 1 (D5)'
+    - source: 'Proposition 4.5'
+      lean: PermutationRecords.proposition_4_5
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'Bounds on P(srec = k) in terms of m(n, k); n >= 1 (D5)'
+    - source: 'Proposition 4.6'
+      lean: PermutationRecords.proposition_4_6
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'Bounds on the count of srec = k for 3 <= k <= n; n >= 4 (D4)'
+    - source: 'Lemma 4.7'
+      lean: PermutationRecords.lemma_4_7
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'Corrected: the printed statement fails when the remainder equals 1 (n = 6, k = 8), kept as an exception (D6); n >= 4 (D4); two hypotheses unused (D7)'
+    - source: 'Lemma 4.8'
+      lean: PermutationRecords.lemma_4_8
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'Bounds on m(n, k) for n + 1 <= k < n(n-1)/2, stated for m(n, k) without a tuple (D8); n >= 4 (D4); proof repaired'
+    - source: 'Proposition 4.9'
+      lean: PermutationRecords.proposition_4_9
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'Bounds on the count of srec = k in terms of Gamma(n - i0); n >= 4 (D4); the printed proof is repaired'
+    - source: 'Lemma 4.10'
+      lean: PermutationRecords.lemma_4_10
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'Bounds on m(n, k) for k >= n(n-1)/2, stated for m(n, k) without a tuple (D8); n >= 4 (D4); proof repaired'
+    - source: 'Proposition 4.11'
+      lean: PermutationRecords.proposition_4_11
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'Bounds on the count of srec = k for n + 1 <= k <= n(n+1)/2; n >= 4 (D4)'
+    - source: 'Lemma 4.12'
+      lean: PermutationRecords.lemma_4_12
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'Bound |n - i0 - n sqrt(1 - x)| <= 3; n >= 4 (D4)'
+    - source: 'Proposition 5.2'
+      lean: PermutationRecords.proposition_5_2
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'Asymptotics of the logarithm of Temme''s approximation, with u1 defined as a supremum and uniqueness proved (D2); compared with Comparator'
+    - source: 'Lemma 5.3'
+      lean: PermutationRecords.lemma_5_3
+      module: PermutationRecords.Statements
+      status: proved
+      note: 'Bounds on u1 / n for n large enough, stated as an eventual property; the upper bound follows from floor(nx) <= nx, the printed comparison with x + 1/n being invalid (D10)'
+acknowledgements: >-
+  Lean and Mathlib.

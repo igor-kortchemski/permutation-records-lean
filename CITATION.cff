@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "Asymptotic behavior of permutation records: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/permutation-records-lean
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - permutations
+  - records
+  - asymptotic enumeration
+  - Stirling numbers
+abstract: >-
+  Lean 4 formalization of "Asymptotic behavior of permutation records" by Igor
+  Kortchemski (arXiv:0804.0446v3). Every numbered result of the paper is stated
+  in Lean and proved, except Theorem 5.1 (Temme's expansion), a cited result
+  that is not formalized; one printed statement (Lemma 4.7) is corrected and
+  faulty proof steps are repaired, as the report records. The main results
+  include Renyi's independence of the record indicators (Proposition 2.3), the
+  scaling of the number of permutations with a given number of records
+  (Theorem 3.1) and of the sum of record positions (Theorem 4.1), and the
+  bounds of Section 4. The proofs use only the axioms propext,
+  Classical.choice and Quot.sound. Produced with AI assistance; the Lean kernel
+  checks the proofs.
+references:
+  - type: article
+    title: "Asymptotic behavior of permutation records"
+    authors:
+      - family-names: Kortchemski
+        given-names: Igor
+    journal: Journal of Combinatorial Theory, Series A
+    volume: 116
+    year: 2009
+    start: 1154
+    end: 1166
+    doi: 10.1016/j.jcta.2009.03.003
+    url: https://doi.org/10.1016/j.jcta.2009.03.003

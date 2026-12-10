@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PermutationRecords.example_2_2",
+    "PermutationRecords.proposition_2_3",
+    "PermutationRecords.example_2_4",
+    "PermutationRecords.proposition_2_6",
+    "PermutationRecords.theorem_3_1",
+    "PermutationRecords.lemma_3_2",
+    "PermutationRecords.lemma_3_3",
+    "PermutationRecords.theorem_4_1",
+    "PermutationRecords.lemma_4_2",
+    "PermutationRecords.proposition_4_5",
+    "PermutationRecords.proposition_4_6",
+    "PermutationRecords.lemma_4_7",
+    "PermutationRecords.lemma_4_8",
+    "PermutationRecords.proposition_4_9",
+    "PermutationRecords.lemma_4_10",
+    "PermutationRecords.proposition_4_11",
+    "PermutationRecords.lemma_4_12",
+    "PermutationRecords.proposition_5_2",
+    "PermutationRecords.lemma_5_3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
