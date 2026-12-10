@@ -22,8 +22,8 @@ abstract: >-
   Kortchemski (arXiv:0804.0446v3). Every numbered result of the paper is stated
   in Lean and proved, except Theorem 5.1 (Temme's expansion), a cited result
   that is not formalized; one printed statement (Lemma 4.7) is corrected and
-  faulty proof steps are repaired, as the report records. The main results
-  include Renyi's independence of the record indicators (Proposition 2.3), the
+  faulty proof steps are repaired, as the report records. The principal
+  results include Renyi's independence of the record indicators (Proposition 2.3), the
   scaling of the number of permutations with a given number of records
   (Theorem 3.1) and of the sum of record positions (Theorem 4.1), and the
   bounds of Section 4. The proofs use only the axioms propext,

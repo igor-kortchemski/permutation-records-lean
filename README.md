@@ -2,10 +2,9 @@
 
 [![CI](https://github.com/igor-kortchemski/permutation-records-lean/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/permutation-records-lean/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-The CI badge above shows the build of the current `main` (strict build, the Challenge, and the
-axioms of the 19 numbered declarations). The CI and the official Palomar preflight have not yet been
-run on this repository; the local verification is in the
-[report](FORMALIZATION_REPORT.md#verification-and-assumptions).
+The badge will show the build of `main` once the repository is public; the CI and the official Palomar
+preflight have not yet been run (see the
+[report](FORMALIZATION_REPORT.md#verification-and-assumptions)).
 
 Lean 4 formalization of *Asymptotic behavior of permutation records* by Igor Kortchemski
 ([arXiv:0804.0446v3](https://arxiv.org/abs/0804.0446v3)), published in *Journal of Combinatorial
@@ -18,13 +17,14 @@ formalized. The proofs use only the axioms `propext`, `Classical.choice` and `Qu
 Links: [statements](PermutationRecords/Statements.lean) ·
 [correspondence record](FORMALIZATION_REPORT.md) · [verification](#verify).
 
-The formalization follows arXiv v3. The journal version numbers the appendix results A.1, A.2, A.3
-(Theorem 5.1, Proposition 5.2, Lemma 5.3 of v3) and otherwise uses the same numbering.
+The formalization follows arXiv v3. Per the published version (*J. Combin. Theory Ser. A* 116
+(2009)), which was compared with arXiv v3, the appendix results are numbered A.1, A.2, A.3 (Theorem
+5.1, Proposition 5.2, Lemma 5.3 of v3); the numbering is otherwise the same.
 Definitions 2.1, 2.5, 4.3 and 4.4 are Lean definitions in
 [Defs.lean](PermutationRecords/Defs.lean); Theorem 5.1 enters only through the definition of
 Temme's approximation used in Proposition 5.2.
 
-## Main results
+## Principal results
 
 A record of a permutation $\sigma$ of $\{1,\dots,n\}$ is a position $j$ with $\sigma(j)>\sigma(i)$ for
 all $i<j$. Let $c(n,k)$ be the number of permutations with $k$ records and $\mathcal C(n,k)$ the
@@ -35,9 +35,9 @@ Mathlib-only statement file; names are in the namespace `PermutationRecords`.
 | --- | --- | --- |
 | Proposition 2.3 | `proposition_2_3` | (Rényi) the record indicators $X_1,\dots,X_n$ are independent and $\mathbb P(X_k=1)=1/k$ |
 | Proposition 2.6 | `proposition_2_6` | $\sum_k c(n,k)q^k=q(q+1)\cdots(q+n-1)$ and $\sum_k\mathcal C(n,k)q^k=q(q^2+1)(q^3+2)\cdots(q^n+n-1)$ |
-| Theorem 3.1 | `theorem_3_1` | $\ln c(n,\lfloor nx\rfloor)/(n\ln n)\to 1-x$, uniformly in $x\in[0,1]$, with error $O(1/\ln n)$ |
-| Theorem 4.1 | `theorem_4_1` | the same scaling for $\mathcal C(n,\cdot)$ at $k=\lfloor x\,n(n+1)/2\rfloor$, with limit $\sqrt{1-x}$ and error $O(1/\ln n)$ |
-| Propositions 4.5, 4.6, 4.9, 4.11 | `proposition_4_5`, `proposition_4_6`, `proposition_4_9`, `proposition_4_11` | two-sided bounds on $\mathbb P(\mathrm{srec}=k)$ and on $\mathcal C(n,k)$, in terms of $m(n,k)$ and $\Gamma(n-i_0)$ |
+| Theorem 3.1 | `theorem_3_1` | $\ln f_n(x)/(n\ln n)\to 1-x$, where $f_n(x)=c(n,\lfloor nx\rfloor)$ for $x\ge 1/n$ and $f_n(x)=c(n,1)$ otherwise, uniformly in $x\in[0,1]$, with error $O(1/\ln n)$ |
+| Theorem 4.1 | `theorem_4_1` | $\ln \varphi_n(x)/(n\ln n)\to\sqrt{1-x}$, where $\varphi_n(x)=\mathcal C(n,1)$ for $x<6/(n(n+1))$, $\varphi_n(x)=\mathcal C(n,n(n+1)/2)$ for $x\ge 1-2/(n(n+1))$, and $\varphi_n(x)=\mathcal C(n,\lfloor x\,n(n+1)/2\rfloor)$ otherwise, uniformly in $x\in[0,1]$, with error $O(1/\ln n)$ |
+| Propositions 4.5, 4.6, 4.9, 4.11 | `proposition_4_5`, `proposition_4_6`, `proposition_4_9`, `proposition_4_11` | two-sided bounds on $\mathbb P(\mathrm{srec}=k)$ (4.5) and on $\mathcal C(n,k)$ (4.6, 4.9, 4.11), in terms of $m(n,k)$, $k-1$ and $\Gamma(n-i_0)$ |
 | Proposition 5.2 | `proposition_5_2` | for $m=\lfloor nx\rfloor$ and $0<x<1$, the logarithm of Temme's approximation $e^B g(t_1)\binom{n}{m}$ of $c(n,m)$, over $n\ln n$, tends to $1-x$ |
 
 All 19 theorems are compared (see [comparator.json](comparator.json)). The other numbered results
@@ -59,8 +59,11 @@ when a remainder equals $1$ (for example $n=6$, $k=8$); the Lean statement is th
 keeps that case as an exception. In Lemma 5.3, the comparison with $x+1/n$ in the upper bound does
 not follow; the statement is correct and is proved by another route. The printed proof of
 Proposition 4.9 inverts the relation between $\mathcal C(n,k)$ and $\mathbb P(\mathrm{srec}=k)$; the
-statement is correct. The proofs of Lemmas 4.8 and 4.10 follow different routes from the paper's
-(an exchange argument and explicit tuples), as the report explains. Boundary conventions are made explicit: $n\ge 2$ in Theorems 3.1 and 4.1, $n\ge 4$ from
+statement is correct. In Lemmas 4.8 and 4.10 the lower bounds use the paper's exchange argument
+(Lemma 4.7, re-proved with the remainder-1 case kept); only the upper bounds differ, with explicit
+tuples instead of the paper's AM–GM estimate, and Lemma 4.10 is proved without the paper's false
+claim $m(n,k)=n!/u$ (see the report). Boundary conventions are made explicit: $n\ge 2$ in Theorems
+3.1 and 4.1, $n\ge 4$ from
 Proposition 4.6 on, and $n\ge 1$ where it is implicit. Theorems 3.1 and 4.1 are proved with explicit
 constants. A few hypotheses are unused by the proofs and kept as printed; the report lists them.
 See [Corrections to the paper](FORMALIZATION_REPORT.md#corrections-to-the-paper) and

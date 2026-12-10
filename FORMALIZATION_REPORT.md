@@ -9,8 +9,10 @@ completion artifact for a paper-companion formalization, not a log of every Lean
 - **Paper and version:** I. Kortchemski, *Asymptotic behavior of permutation records*,
   arXiv:0804.0446, version 3 (the numbering below is that of this version).
 - **Publication status:** published, J. Combin. Theory Ser. A 116 (2009) 1154–1166,
-  doi:10.1016/j.jcta.2009.03.003. The journal version numbers the appendix results A.1, A.2, A.3;
-  these are Theorem 5.1, Proposition 5.2 and Lemma 5.3 of the arXiv version.
+  doi:10.1016/j.jcta.2009.03.003. Per the published version (J. Combin. Theory Ser. A 116 (2009)),
+  which was compared with arXiv v3, the appendix results are numbered A.1, A.2, A.3; these are
+  Theorem 5.1, Proposition 5.2 and Lemma 5.3 of the arXiv version, and the numbering is otherwise
+  the same.
 - **Declared formalization scope:** every numbered result of arXiv v3: Definitions 2.1, 2.5, 4.3,
   4.4; Examples 2.2, 2.4; Propositions 2.3, 2.6, 4.5, 4.6, 4.9, 4.11, 5.2 (= A.2); Theorems 3.1, 4.1;
   Lemmas 3.2, 3.3, 4.2, 4.7, 4.8, 4.10, 4.12, 5.3 (= A.3). Excluded: Theorem 5.1 (= A.1, Temme's
@@ -50,7 +52,7 @@ differences D1–D10 below.
 | Definition 4.4 (`m(n,k)`) | `m` (by `sInf`) | defined | junk value `0` outside the meaningful range (D1) |
 | Proposition 4.5 | `proposition_4_5` | proved | `n ≥ 1` (D5) |
 | Proposition 4.6 | `proposition_4_6` | proved | `n ≥ 4` (D4) |
-| Lemma 4.7 | `lemma_4_7` | proved, **corrected statement** | printed statement false in one case, which is kept as an exception (D6); `n ≥ 4` (D4); `hk'`, `hn` unused (D7) |
+| Lemma 4.7 | `lemma_4_7` | proved, **corrected statement** | printed statement false in one case, which is kept as an exception (D6); `n ≥ 4` (D4), used; `hk'` unused (D7) |
 | Lemma 4.8 | `lemma_4_8` | proved | `n ≥ 4` (D4); stated as bounds on `m(n,k)` (D8) |
 | Proposition 4.9 | `proposition_4_9` | proved | `n ≥ 4` (D4) |
 | Lemma 4.10 | `lemma_4_10` | proved | `n ≥ 4` (D4); stated as bounds on `m(n,k)` (D8) |
@@ -119,8 +121,9 @@ statements can be read back against the paper.
 ### D3 — `n ≥ 2` in Theorems 3.1 and 4.1
 
 - **Paper:** the bounds are stated for all `n` with right-hand side `C/ln n`.
-- **Formalization:** `n ≥ 2`; for `n = 1`, `ln 1 = 0` and the right-hand side is undefined (division
-  by zero, which Lean reads as `0`).
+- **Formalization:** `n ≥ 2`; for `n = 1`, `ln 1 = 0` and the right-hand side `C/ln n` is a division
+  by zero (`0` in Lean), so the bound would read `|ln f_1(x)/0 − (1−x)| ≤ 0`, i.e. `1 − x ≤ 0`,
+  which fails for `x < 1`; hence `n ≥ 2`.
 - **Classification:** imprecision (implicit lower bound on `n`).
 - **Mathematical effect:** changed hypothesis, as intended by the paper.
 
@@ -151,21 +154,23 @@ statements can be read back against the paper.
   12), and it does not contain `n - i₀ = 6`.
 - **Formalization:** `lemma_4_7` states two conclusions: if the remainder is not `1`, then
   `n - i ∈ S` for every `i ≤ i₀`; in every case, `n - i ∈ S` for every `i < i₀`. The corrected
-  statement keeps the remainder-1 case as an exception, in which the minimiser has the form
-  `{1, 2, r-1} ∪ {r+1, …, n}` with `r = n - i₀ ≥ 4`.
+  statement therefore drops the conclusion for `i = i₀` when the remainder is `1`. The form
+  `{1, 2, r-1} ∪ {r+1, …, n}` of the minimiser in that case, with `r = n - i₀ ≥ 4`, is shown in the
+  proof; it is not part of the exported statement.
 - **Classification:** error in the paper (a false statement; counterexample above).
 - **Mathematical effect:** correction. The downstream results (Lemmas 4.8, 4.10 and Propositions 4.9,
   4.11) are unaffected: their bounds also cover the exceptional case (the factor `2(r-1) ≥ r` is
   absorbed in the lower bound by the structure of the minimiser), and they are proved.
 - **Paper argument checked:** partly; the exchange argument of the paper is re-proved with the
-  remainder-1 case kept (see "Proof routes").
+  remainder-1 case kept (see "Proof routes that differ from the paper's").
 - **Manuscript action:** revision required (erratum).
 
 ### D7 — Hypotheses unused by the proofs (statements unchanged)
 
 Each `main` was read for binders prefixed `_` or not used in the proof.
 
-- Lemma 4.7: `hk'` (`k < n(n-1)/2`) and `hn` (`4 ≤ n`) are not used by the exchange argument.
+- Lemma 4.7: `hk'` (`k < n(n-1)/2`) is not used by the exchange argument. The hypothesis `hn`
+  (`4 ≤ n`) is used: it supplies `1 ≤ n`, and removing it breaks the proof.
 - Proposition 2.3: `hn` (`1 ≤ n`) is bound and discarded.
 - Proposition 2.6: `hn` (`1 ≤ n`) is bound and discarded.
 
@@ -198,7 +203,9 @@ statements are kept as frozen, with the paper's hypotheses.
 - **Paper:** the upper bound passes through a comparison with `x + 1/n`, concluding
   `u₁ ≤ n(x + 1/n)/(1 - (x + 1/n)) ≤ nx/(1 - x) + 1` "for `n` large enough". That comparison is
   not valid.
-- **Formalization:** the upper bound is derived from `⌊nx⌋ ≤ nx`, which gives
+- **Failure:** the step `(nx+1)/(1-x-1/n) ≤ nx/(1-x) + 1` fails for every fixed `0 < x < 1` and
+  large `n`.
+- **Formalization:** `⌊nx⌋ ≤ nx` gives `u₁ ≤ nx/(1-x)`, hence the stated bound
   `u₁/n ≤ x/(1-x) + 1/n` directly (the statement of Lemma 5.3, and the one used in Proposition 5.2).
 - **Classification:** error in the paper (a proof step that does not follow); the statement is
   correct and is proved.
@@ -207,10 +214,11 @@ statements are kept as frozen, with the paper's hypotheses.
 
 ## Proof routes that differ from the paper's
 
-- **Lemmas 4.7, 4.8, 4.10:** an exchange argument on a minimiser, with the remainder-1 case kept
-  (D6), and explicit tuples satisfying `(C_{k,n})` for the upper bounds, instead of an AM–GM
-  estimate. Lemma 4.10 is proved without the paper's claim `m(n,k) = n!/u`: it uses only
-  `m(n,k) ≤ n!` and `(r-1)! ≤ eⁿ`, from `j + 1 ≤ e^j` and the maximality of `i₀`.
+- **Lemmas 4.7, 4.8, 4.10:** the lower bounds of Lemmas 4.8 and 4.10 use the paper's exchange argument
+  (Lemma 4.7, re-proved with the remainder-1 case kept, D6). Only the upper bounds differ: they use
+  explicit tuples satisfying `(C_{k,n})` instead of the paper's AM–GM estimate. Lemma 4.10 is proved
+  without the paper's false claim `m(n,k) = n!/u`: it uses only `m(n,k) ≤ n!` and `(r-1)! ≤ eⁿ`,
+  from `j + 1 ≤ e^j` and the maximality of `i₀`.
 - **Proposition 4.9 (and 4.11):** the relation used is `𝒞(n,k) = n! · P(srec = k)`; the printed proof
   writes `𝒞(n,k) = P(srec = k)/n!`, which is a slip. Proposition 4.11 reuses Proposition 4.9's
   argument with Lemma 4.10 in place of Lemma 4.8 when `k ≥ n(n-1)/2`.
@@ -226,7 +234,7 @@ in the entry cited:
 - the statement of Lemma 4.7 is false in the case where the remainder equals `1` (D6);
 - the comparison with `x + 1/n` in the proof of the upper bound of Lemma 5.3 does not follow (D10);
 - the proof of Proposition 4.9 inverts the relation between `𝒞(n,k)` and `P(srec = k)` (see "Proof
-  routes"); the statement is correct.
+  routes that differ from the paper's"); the statement is correct.
 
 The imprecisions (D3, D4, D5) are boundary conventions and do not affect any statement. No error
 was identified in a cited work within the reviewed scope: Theorem 5.1 is not formalized, and its

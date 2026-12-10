@@ -35,9 +35,10 @@ sources:
     note: >-
       Published as Journal of Combinatorial Theory, Series A 116 (2009)
       1154-1166, doi:10.1016/j.jcta.2009.03.003. The formalization follows arXiv
-      v3. The journal version numbers the appendix results A.1, A.2, A.3 (Theorem
-      5.1, Proposition 5.2, Lemma 5.3 of v3) and otherwise has the same
-      numbering. The paper is not redistributed in this repository and is not
+      v3. Per the published version (J. Combin. Theory Ser. A 116 (2009)), which
+      was compared with arXiv v3, the appendix results are numbered A.1, A.2, A.3
+      (Theorem 5.1, Proposition 5.2, Lemma 5.3 of v3); the numbering is otherwise
+      the same. The paper is not redistributed in this repository and is not
       covered by the code license. Corrections to the paper are listed in
       FORMALIZATION_REPORT.md.
 status:
@@ -102,12 +103,16 @@ fidelity:
     follow; the statement is proved by another route. The printed proof of
     Proposition 4.9 inverts the relation between the number of permutations and
     the probability; the statement is correct. The proofs of Lemmas 4.8 and 4.10
-    follow different routes (an exchange argument and explicit tuples). Boundary
+    differ from the paper's only in the upper bounds: the lower bounds use the
+    paper's exchange argument (Lemma 4.7, re-proved with the remainder-1 case
+    kept), while the upper bounds use explicit tuples instead of the paper's
+    AM-GM estimate, and Lemma 4.10 is proved without the paper's false claim
+    m(n, k) = n!/u. Boundary
     conventions made explicit: n >= 2 in Theorems 3.1 and 4.1, n >= 4 from
     Proposition 4.6 on, n >= 1 where implicit. Theorems 3.1 and 4.1 are proved
     with explicit constants (5 and 7), stated pointwise in x with one constant.
     Some hypotheses are unused by the proofs and kept as printed (Lemma 4.7:
-    k < n(n-1)/2 and n >= 4; Propositions 2.3 and 2.6: n >= 1). Form choices:
+    k < n(n-1)/2; Propositions 2.3 and 2.6: n >= 1). Form choices:
     permutations are Equiv.Perm (Fin n) with zero-based positions and values,
     increasing tuples are finite sets, Temme's u1 is the supremum of the
     positive solutions (uniqueness is proved), and the n = 2 overlap of the
@@ -178,7 +183,7 @@ alignment:
       lean: PermutationRecords.proposition_4_5
       module: PermutationRecords.Statements
       status: proved
-      note: 'Bounds on P(srec = k) in terms of m(n, k); n >= 1 (D5)'
+      note: 'Bounds on P(srec = k) in terms of m(n, k), for k != 2 and k != n(n+1)/2 - 1; n >= 1 (D5)'
     - source: 'Proposition 4.6'
       lean: PermutationRecords.proposition_4_6
       module: PermutationRecords.Statements
@@ -188,12 +193,12 @@ alignment:
       lean: PermutationRecords.lemma_4_7
       module: PermutationRecords.Statements
       status: proved
-      note: 'Corrected: the printed statement fails when the remainder equals 1 (n = 6, k = 8), kept as an exception (D6); n >= 4 (D4); two hypotheses unused (D7)'
+      note: 'Corrected: the printed statement fails when the remainder equals 1 (n = 6, k = 8), kept as an exception (D6); n >= 4 (D4), used; the hypothesis k < n(n-1)/2 is unused (D7)'
     - source: 'Lemma 4.8'
       lean: PermutationRecords.lemma_4_8
       module: PermutationRecords.Statements
       status: proved
-      note: 'Bounds on m(n, k) for n + 1 <= k < n(n-1)/2, stated for m(n, k) without a tuple (D8); n >= 4 (D4); proof repaired'
+      note: 'Bounds on m(n, k) for n + 1 <= k < n(n-1)/2, stated for m(n, k) without a tuple (D8); n >= 4 (D4); lower bound by the paper''s exchange argument (Lemma 4.7), upper bound by explicit tuples instead of AM-GM'
     - source: 'Proposition 4.9'
       lean: PermutationRecords.proposition_4_9
       module: PermutationRecords.Statements
@@ -203,12 +208,12 @@ alignment:
       lean: PermutationRecords.lemma_4_10
       module: PermutationRecords.Statements
       status: proved
-      note: 'Bounds on m(n, k) for k >= n(n-1)/2, stated for m(n, k) without a tuple (D8); n >= 4 (D4); proof repaired'
+      note: 'Bounds on m(n, k) for k >= n(n-1)/2, stated for m(n, k) without a tuple (D8); n >= 4 (D4); lower bound by the paper''s exchange argument (Lemma 4.7), upper bound by explicit tuples, without the paper''s false claim m(n, k) = n!/u'
     - source: 'Proposition 4.11'
       lean: PermutationRecords.proposition_4_11
       module: PermutationRecords.Statements
       status: proved
-      note: 'Bounds on the count of srec = k for n + 1 <= k <= n(n+1)/2; n >= 4 (D4)'
+      note: 'Bounds on the count of srec = k for n + 1 <= k <= n(n+1)/2, k != n(n+1)/2 - 1; n >= 4 (D4)'
     - source: 'Lemma 4.12'
       lean: PermutationRecords.lemma_4_12
       module: PermutationRecords.Statements
