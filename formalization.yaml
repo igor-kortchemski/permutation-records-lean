@@ -124,15 +124,15 @@ review:
     The statements had independent agent audits against the source and blind
     read-backs, then the author's approval. The proofs of the main and corrected results were re-audited by
     agents of another model family than their authors; the others were checked
-    by the kernel against the frozen statement. On the development sources, the
-    strict build, the axiom check of the 19 declarations and a local run of the
-    Comparator tools (statement comparison, axiom check, leanchecker and NanoDa
-    replay) passed. On the first commit of this repository, checked in a fresh
-    clone, the strict build, the axiom check and the local Comparator run
-    passed again; later commits change documentation only. The CI workflow
-    (strict build, Challenge, axioms of the 19 numbered declarations) passes
-    on the public repository. The official Palomar preflight has not yet been
-    run. No human
+    by the kernel against the frozen statement. Checks before submission
+    (December 2026): all Lean sources are those of commit 6f9fe84, and the
+    later commits change documentation only. On the development sources and
+    again in a fresh clone of 6f9fe84, the strict build, the axiom check of
+    the 19 declarations and a local run of the Comparator tools (statement
+    comparison, axiom check, leanchecker and NanoDa replay) passed. The CI
+    workflow (strict build, Challenge, axioms of the 19 numbered declarations)
+    passed on e3add73 and f570b4a. The official Palomar full preflight passed
+    on f570b4a (tag v1.0.0). No human
     line-by-line review is claimed.
 alignment:
   namespace: PermutationRecords

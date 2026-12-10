@@ -3,8 +3,9 @@
 [![CI](https://github.com/igor-kortchemski/permutation-records-lean/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/permutation-records-lean/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
 The CI badge above shows the build of the current `main` (strict build, the Challenge, and the axioms
-of the 19 numbered declarations). The official Palomar preflight has not yet been run; the local
-verification is in the [report](FORMALIZATION_REPORT.md#verification-and-assumptions).
+of the 19 numbered declarations). Before submission (December 2026), the official Palomar full
+preflight passed on commit `f570b4a` (tag `v1.0.0`); see [Verify](#verify) for the checks and the
+revisions they cover.
 
 Lean 4 formalization of *Asymptotic behavior of permutation records* by Igor Kortchemski
 ([arXiv:0804.0446v3](https://arxiv.org/abs/0804.0446v3)), published in *Journal of Combinatorial
@@ -108,10 +109,17 @@ is not an official Palomar report. The [CI workflow](.github/workflows/lean_acti
 the builds above and checks the axioms of the 19 theorems; it does not run Comparator. The
 [Palomar workflow](.github/workflows/palomar.yml) is a manual run of the official preflight.
 
-Status of the checks: the strict build, the axiom check of the 19 declarations and the local
-Comparator run (statement comparison, axiom check, `leanchecker` and NanoDa replay) passed on the
-development sources. The fresh-clone verification of this repository, the CI and the official
-Palomar preflight are pending.
+Status of the checks before submission (December 2026). All Lean sources are those of commit
+`6f9fe84`; the later commits `e3add73`, `f570b4a` and this one change documentation only.
+- On the development sources and again in a fresh clone of `6f9fe84`: the strict build, the axiom
+  check of the 19 declarations and the local Comparator run (statement comparison, axiom check,
+  `leanchecker` and NanoDa replay) passed.
+- The CI workflow (strict build, Challenge, axioms of the 19 declarations) passed on `e3add73` and on
+  `f570b4a`.
+- The official Palomar full preflight (pipeline `e54accd4`, profile `palomar-standard-v1`) passed on
+  `f570b4a`, tagged `v1.0.0`: Comparator, Lean's kernel, con-ron and NanoDa accepted the Solution.
+  This is the submitter's preflight; Palomar's own verification of the submitted commit is recorded
+  by Palomar.
 
 ## How it was made
 
