@@ -10,10 +10,11 @@ project:
     length n with k records and the number of permutations whose record
     positions sum to k. All 19 theorems are compared with a Mathlib-only
     statement file: Renyi's independence of the record indicators (Proposition
-    2.3), the generating functions (Proposition 2.6), the scaling of
-    ln c(n, nx) / (n ln n) towards 1 - x with an error O(1 / ln n) (Theorem
-    3.1), the same scaling for the sum of record positions with limit
-    sqrt(1 - x) (Theorem 4.1), the bounds of Section 4 (Propositions 4.5, 4.6,
+    2.3), the generating functions (Proposition 2.6), the uniform convergence
+    on [0, 1] of ln f_n(x) / (n ln n) towards 1 - x with an error O(1 / ln n),
+    where f_n(x) = c(n, floor(nx)) for x >= 1/n and c(n, 1) otherwise (Theorem
+    3.1), the same scaling for the boundary-adjusted count phi_n of the sum of
+    record positions with limit sqrt(1 - x) (Theorem 4.1), the bounds of Section 4 (Propositions 4.5, 4.6,
     4.9, 4.11 and Lemmas 4.7, 4.8, 4.10, 4.12), and the asymptotics of Temme's
     approximation (Proposition 5.2 and Lemma 5.3).
   authors:
@@ -131,8 +132,8 @@ review:
     the 19 declarations and a local run of the Comparator tools (statement
     comparison, axiom check, leanchecker and NanoDa replay) passed. The CI
     workflow (strict build, Challenge, axioms of the 19 numbered declarations)
-    passed on e3add73 and f570b4a. The official Palomar full preflight passed
-    on f570b4a (tag v1.0.0). No human
+    passed on e3add73, f570b4a and c73b073. The official Palomar full
+    preflight passed on f570b4a (tag v1.0.0) and on c73b073 (tag v1.0.1). No human
     line-by-line review is claimed.
 alignment:
   namespace: PermutationRecords

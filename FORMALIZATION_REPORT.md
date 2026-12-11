@@ -245,8 +245,8 @@ use is confined to the definition of `temmeApprox`.
 - **Checks before submission (December 2026):** all Lean sources are those of commit `6f9fe84`;
   later commits change documentation only. The strict build, the axiom check and the local
   Comparator run passed on the development sources and in a fresh clone of `6f9fe84`; the CI
-  workflow passed on `e3add73` and `f570b4a`; the official Palomar full preflight passed on `f570b4a`
-  (tag `v1.0.0`).
+  workflow passed on `e3add73`, `f570b4a` and `c73b073`; the official Palomar full preflight passed
+  on `f570b4a` (tag `v1.0.0`) and on `c73b073` (tag `v1.0.1`).
 - **Build:** `lake build PermutationRecords Solution Challenge` builds the library, the solution
   module and the challenge module.
 - **Axioms:** the advertised exports depend only on `propext`, `Classical.choice` and `Quot.sound`,
