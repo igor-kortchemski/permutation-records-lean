@@ -151,7 +151,10 @@ def temmeB (n m : ℕ) : ℝ :=
 def temmeG (n m : ℕ) : ℝ :=
   (temmeU₁ n m)⁻¹ * Real.sqrt ((m : ℝ) * ((n : ℝ) - m) / (n * temmePhi'' n m (temmeU₁ n m)))
 
-/-- Temme's approximation `e^B g(t₁) binom(n, m)` of `c(n, m)` (Theorem 5.1). -/
+/-- The expression `e^B g(t₁) binom(n, m)` of Theorem 5.1, which the paper presents as Temme's
+approximation of `c(n, m)`. As written, `ϕ` is built from `∏_{j=1}^n (u+j)`, whose coefficient of
+`u^m` is `c(n+1, m+1)` (Proposition 2.6), so the expression concerns `c(n+1, m+1)` rather than
+`c(n, m)`; Proposition 5.2 is stated for the expression as written. -/
 def temmeApprox (n m : ℕ) : ℝ :=
   Real.exp (temmeB n m) * temmeG n m * (n.choose m : ℝ)
 

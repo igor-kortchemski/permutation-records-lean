@@ -15,8 +15,9 @@ project:
     where f_n(x) = c(n, floor(nx)) for x >= 1/n and c(n, 1) otherwise (Theorem
     3.1), the same scaling for the boundary-adjusted count phi_n of the sum of
     record positions with limit sqrt(1 - x) (Theorem 4.1), the bounds of Section 4 (Propositions 4.5, 4.6,
-    4.9, 4.11 and Lemmas 4.7, 4.8, 4.10, 4.12), and the asymptotics of Temme's
-    approximation (Proposition 5.2 and Lemma 5.3).
+    4.9, 4.11 and Lemmas 4.7, 4.8, 4.10, 4.12), and the asymptotics of the paper's Temme
+    expression, which as written concerns c(n+1, m+1) rather than c(n, m)
+    (Proposition 5.2 and Lemma 5.3).
   authors:
     - Igor Kortchemski
   license: Apache-2.0
@@ -46,8 +47,11 @@ status:
   scope: >-
     Every numbered result of arXiv:0804.0446v3 is stated in Lean and proved,
     except Theorem 5.1 (= A.1, Temme), a result cited from the literature, which
-    is not formalized; it appears only through the definition of Temme's
-    approximation used in Proposition 5.2. The repository proves 19 theorems in
+    is not formalized; it appears only through the definition of the
+    expression used in Proposition 5.2. As written in the paper, that
+    expression is built from prod_{j=1}^n (u + j), whose coefficient of u^m is
+    c(n+1, m+1) (Proposition 2.6), so it concerns c(n+1, m+1) rather than
+    c(n, m); Proposition 5.2 is stated for the expression as written. The repository proves 19 theorems in
     Statements.lean: Examples 2.2 and 2.4, Propositions 2.3, 2.6, 4.5, 4.6, 4.9,
     4.11 and 5.2, Theorems 3.1 and 4.1, Lemmas 3.2, 3.3, 4.2, 4.7, 4.8, 4.10,
     4.12 and 5.3. Definitions 2.1, 2.5, 4.3 and 4.4 are Lean definitions in
@@ -132,8 +136,10 @@ review:
     the 19 declarations and a local run of the Comparator tools (statement
     comparison, axiom check, leanchecker and NanoDa replay) passed. The CI
     workflow (strict build, Challenge, axioms of the 19 numbered declarations)
-    passed on e3add73, f570b4a and c73b073. The official Palomar full
-    preflight passed on f570b4a (tag v1.0.0) and on c73b073 (tag v1.0.1). No human
+    passed on e3add73, f570b4a, c73b073 and 230f216. The official Palomar
+    full preflight passed on f570b4a (tag v1.0.0), c73b073 (tag v1.0.1) and
+    230f216 (tag v1.0.2). A later commit corrects a docstring in Defs.lean and
+    Challenge.lean; the code with comments removed is identical. No human
     line-by-line review is claimed.
 alignment:
   namespace: PermutationRecords
@@ -227,7 +233,7 @@ alignment:
       lean: PermutationRecords.proposition_5_2
       module: PermutationRecords.Statements
       status: proved
-      note: 'Asymptotics of the logarithm of Temme''s approximation, with u1 defined as a supremum and uniqueness proved (D2); compared with Comparator'
+      note: 'Asymptotics of the logarithm of the paper''s Temme expression (as written it concerns c(n+1, m+1), not c(n, m)), with u1 defined as a supremum and uniqueness proved (D2); compared with Comparator'
     - source: 'Lemma 5.3'
       lean: PermutationRecords.lemma_5_3
       module: PermutationRecords.Statements

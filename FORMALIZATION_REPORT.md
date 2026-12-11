@@ -17,7 +17,10 @@ completion artifact for a paper-companion formalization, not a log of every Lean
   4.4; Examples 2.2, 2.4; Propositions 2.3, 2.6, 4.5, 4.6, 4.9, 4.11, 5.2 (= A.2); Theorems 3.1, 4.1;
   Lemmas 3.2, 3.3, 4.2, 4.7, 4.8, 4.10, 4.12, 5.3 (= A.3). Excluded: Theorem 5.1 (= A.1, Temme's
   uniform asymptotic expansion), which is a result cited from the literature; it appears only through
-  the definition of Temme's approximation used in Proposition 5.2.
+  the definition of the expression used in Proposition 5.2. As written in the paper, that expression is
+  built from `∏_{j=1}^n (u+j)`, whose coefficient of `u^m` is `c(n+1, m+1)` (Proposition 2.6), so it
+  concerns `c(n+1, m+1)` rather than `c(n, m)` as the paper states; Proposition 5.2 is stated for the
+  expression as written (see "Corrections to the paper").
 - **Lean repository and revision:** the repository containing this file, at the revision that
   contains it.
 - **Lean/Mathlib versions:** Lean 4 `v4.35.0`, with the Mathlib revision pinned in the repository's
@@ -63,7 +66,7 @@ differences D1–D10 below.
 | Lemma 5.3 (= A.3) | `lemma_5_3` | proved | `u₁` as in D2; "for `n` large enough" stated as `∀ᶠ n in atTop`; proof route differs (D10) |
 
 The functions `f_n` and `φ_n` of equations (2) and (3) are `f` and `φ`; `i₀` of equation (16) is
-`i₀`; Temme's quantities `ϕ`, `ϕ''`, `u₁`, `t₁`, `B`, `g(t₁)` and the approximation
+`i₀`; Temme's quantities `ϕ`, `ϕ''`, `u₁`, `t₁`, `B`, `g(t₁)` and the expression
 `e^B g(t₁) binom(n,m)` are `temmePhi`, `temmePhi''`, `temmeU₁`, `temmeT₁`, `temmeB`, `temmeG`,
 `temmeApprox`.
 
@@ -235,18 +238,24 @@ in the entry cited:
 - the comparison with `x + 1/n` in the proof of the upper bound of Lemma 5.3 does not follow (D10);
 - the proof of Proposition 4.9 inverts the relation between `𝒞(n,k)` and `P(srec = k)` (see "Proof
   routes that differ from the paper's"); the statement is correct.
+- Theorem 5.1 and its expression `e^B g(t₁) binom(n, m)` (equation (23)): `ϕ` is built from
+  `∏_{j=1}^n (u+j)`, whose coefficient of `u^m` is `c(n+1, m+1)` by Proposition 2.6, so the expression as
+  written concerns `c(n+1, m+1)`, not `c(n, m)`; at `m = 1` its ratio to `c(n, 1)` is unbounded. Theorem
+  5.1 is not formalized; Proposition 5.2 is stated for the expression as written.
 
 The imprecisions (D3, D4, D5) are boundary conventions and do not affect any statement. No error
-was identified in a cited work within the reviewed scope: Theorem 5.1 is not formalized, and its
-use is confined to the definition of `temmeApprox`.
+was identified in a cited work within the reviewed scope; whether Temme's original statement has the
+same indexing was not checked.
 
 ## Verification and assumptions
 
 - **Checks before submission (December 2026):** all Lean sources are those of commit `6f9fe84`;
   later commits change documentation only. The strict build, the axiom check and the local
   Comparator run passed on the development sources and in a fresh clone of `6f9fe84`; the CI
-  workflow passed on `e3add73`, `f570b4a` and `c73b073`; the official Palomar full preflight passed
-  on `f570b4a` (tag `v1.0.0`) and on `c73b073` (tag `v1.0.1`).
+  workflow passed on `e3add73`, `f570b4a`, `c73b073` and `230f216`; the official Palomar full
+  preflight passed on `f570b4a` (tag `v1.0.0`), `c73b073` (tag `v1.0.1`) and `230f216` (tag `v1.0.2`).
+  A later commit corrects the docstring of `temmeApprox` in `Defs.lean` and `Challenge.lean`; the code
+  with comments removed is identical, and the recorded types of the frozen declarations are unchanged.
 - **Build:** `lake build PermutationRecords Solution Challenge` builds the library, the solution
   module and the challenge module.
 - **Axioms:** the advertised exports depend only on `propext`, `Classical.choice` and `Quot.sound`,

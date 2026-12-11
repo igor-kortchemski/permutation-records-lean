@@ -4,7 +4,8 @@
 
 The CI badge above shows the build of the current `main` (strict build, the Challenge, and the axioms
 of the 19 numbered declarations). Before submission (December 2026), the official Palomar full
-preflight passed on commits `f570b4a` (tag `v1.0.0`) and `c73b073` (tag `v1.0.1`); see
+preflight passed on commits `f570b4a` (tag `v1.0.0`), `c73b073` (tag `v1.0.1`) and `230f216` (tag
+`v1.0.2`); see
 [Verify](#verify) for the checks and the revisions they cover.
 
 Lean 4 formalization of *Asymptotic behavior of permutation records* by Igor Kortchemski
@@ -23,7 +24,7 @@ The formalization follows arXiv v3. Per the published version (*J. Combin. Theor
 5.1, Proposition 5.2, Lemma 5.3 of v3); the numbering is otherwise the same.
 Definitions 2.1, 2.5, 4.3 and 4.4 are Lean definitions in
 [Defs.lean](PermutationRecords/Defs.lean); Theorem 5.1 enters only through the definition of
-Temme's approximation used in Proposition 5.2.
+the expression used in Proposition 5.2. As written in the paper, Temme's expression is built from $\prod_{j=1}^n(u+j)$, whose coefficient of $u^m$ is $c(n+1,m+1)$ (Proposition 2.6), so it concerns $c(n+1,m+1)$ rather than $c(n,m)$ as the paper states; Proposition 5.2 is stated for the expression as written.
 
 ## Principal results
 
@@ -39,7 +40,7 @@ Mathlib-only statement file; names are in the namespace `PermutationRecords`.
 | Theorem 3.1 | `theorem_3_1` | $\ln f_n(x)/(n\ln n)\to 1-x$, where $f_n(x)=c(n,\lfloor nx\rfloor)$ for $x\ge 1/n$ and $f_n(x)=c(n,1)$ otherwise, uniformly in $x\in[0,1]$, with error $O(1/\ln n)$ |
 | Theorem 4.1 | `theorem_4_1` | $\ln \varphi_n(x)/(n\ln n)\to\sqrt{1-x}$, where $\varphi_n(x)=\mathcal C(n,1)$ for $x<6/(n(n+1))$, $\varphi_n(x)=\mathcal C(n,n(n+1)/2)$ for $x\ge 1-2/(n(n+1))$, and $\varphi_n(x)=\mathcal C(n,\lfloor x\,n(n+1)/2\rfloor)$ otherwise, uniformly in $x\in[0,1]$, with error $O(1/\ln n)$ |
 | Propositions 4.5, 4.6, 4.9, 4.11 | `proposition_4_5`, `proposition_4_6`, `proposition_4_9`, `proposition_4_11` | two-sided bounds on $\mathbb P(\mathrm{srec}=k)$ (4.5) and on $\mathcal C(n,k)$ (4.6, 4.9, 4.11), in terms of $m(n,k)$, $k-1$ and $\Gamma(n-i_0)$ |
-| Proposition 5.2 | `proposition_5_2` | for $m=\lfloor nx\rfloor$ and $0<x<1$, the logarithm of Temme's approximation $e^B g(t_1)\binom{n}{m}$ of $c(n,m)$, over $n\ln n$, tends to $1-x$ |
+| Proposition 5.2 | `proposition_5_2` | for $m=\lfloor nx\rfloor$ and $0<x<1$, the logarithm of the paper's Temme expression $e^B g(t_1)\binom{n}{m}$ (which, as written, concerns $c(n+1,m+1)$), over $n\ln n$, tends to $1-x$ |
 
 All 19 theorems are compared (see [comparator.json](comparator.json)). The other numbered results
 are in [Statements.lean](PermutationRecords/Statements.lean), named after the paper's results in
@@ -109,17 +110,18 @@ is not an official Palomar report. The [CI workflow](.github/workflows/lean_acti
 the builds above and checks the axioms of the 19 theorems; it does not run Comparator. The
 [Palomar workflow](.github/workflows/palomar.yml) is a manual run of the official preflight.
 
-Status of the checks before submission (December 2026). All Lean sources are those of commit
-`6f9fe84`; the later commits `e3add73`, `f570b4a`, `c73b073` and this one change documentation
-only.
+Status of the checks before submission (December 2026). All Lean declarations are those of commit
+`6f9fe84`; the later commits `e3add73`, `f570b4a`, `c73b073`, `230f216` and this one change
+documentation only (this one also a docstring in `Defs.lean` and `Challenge.lean`; the code with
+comments removed is identical, and the recorded types of the 50 frozen declarations are unchanged).
 - On the development sources and again in a fresh clone of `6f9fe84`: the strict build, the axiom
   check of the 19 declarations and the local Comparator run (statement comparison, axiom check,
   `leanchecker` and NanoDa replay) passed.
 - The CI workflow (strict build, Challenge, axioms of the 19 declarations) passed on `e3add73`,
-  `f570b4a` and `c73b073`.
+  `f570b4a`, `c73b073` and `230f216`.
 - The official Palomar full preflight (pipeline `e54accd4`, profile `palomar-standard-v1`) passed on
-  `f570b4a` (tag `v1.0.0`) and on `c73b073` (tag `v1.0.1`): Comparator, Lean's kernel, con-ron and
-  NanoDa accepted the Solution.
+  `f570b4a` (tag `v1.0.0`), `c73b073` (tag `v1.0.1`) and `230f216` (tag `v1.0.2`): Comparator,
+  Lean's kernel, con-ron and NanoDa accepted the Solution.
   This is the submitter's preflight; Palomar's own verification of the submitted commit is recorded
   by Palomar.
 
